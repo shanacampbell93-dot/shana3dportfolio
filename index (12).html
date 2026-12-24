@@ -1,0 +1,155 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shana Campbell · Spirit in the Machine · Signal Lab</title>
+<style>
+:root{--bg:#05070b;--ink:#e8faf6;--dim:#8ea6a8;--teal:#3fe0c5;--mag:#ff4fa3;--amber:#ffb86b;--gold:#e4c57e;--glass:rgba(10,16,22,.62);--line:rgba(63,224,197,.28)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 28px;pointer-events:none;z-index:5}
+.top > *{pointer-events:auto}
+.kicker{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#04110f;background:var(--teal);padding:4px 9px;border-radius:999px}
+h1{font-weight:300;font-size:26px;letter-spacing:-.01em;margin:10px 0 2px}
+.sub{font-size:13px;color:var(--dim);max-width:360px;line-height:1.5}
+nav a{color:var(--teal);text-decoration:none;font-size:12px;margin-left:14px;letter-spacing:.04em}
+nav a:hover{color:var(--mag)}
+.label{position:fixed;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-shadow:0 0 12px rgba(0,0,0,.9);pointer-events:none;white-space:nowrap;z-index:4;opacity:.92}
+.label small{display:block;font-size:10px;color:var(--dim);text-align:center;letter-spacing:.12em;margin-top:2px}
+.panel{position:fixed;left:28px;bottom:26px;width:min(420px,calc(100vw - 56px));background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:18px 20px;z-index:6;transform:translateY(12px);opacity:0;transition:.35s ease;pointer-events:none}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.panel h2{font-weight:400;font-size:20px;margin:0 0 6px}
+.panel .tag{font-size:11px;letter-spacing:.08em;color:var(--amber);margin-bottom:8px;text-transform:uppercase}
+.panel p{font-size:14px;line-height:1.55;color:#cfe6e2;margin:8px 0}
+.panel a.go{display:inline-block;margin:6px 10px 0 0;color:#04110f;background:var(--teal);text-decoration:none;font-size:13px;padding:8px 12px;border-radius:999px}
+.panel a.go.alt{background:transparent;color:var(--teal);border:1px solid var(--line)}
+.panel .x{position:absolute;top:10px;right:14px;background:none;border:0;color:var(--dim);font-size:18px;cursor:pointer}
+.hint{position:fixed;right:28px;bottom:26px;font-size:12px;color:var(--dim);z-index:5;text-align:right;line-height:1.6}
+.loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;letter-spacing:.1em;z-index:7;transition:opacity .6s}
+.fallback{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;z-index:8;background:var(--bg)}
+.fallback ul{list-style:none;padding:0;max-width:560px;line-height:1.9}
+.fallback a{color:var(--teal)}
+@media (max-width:700px){h1{font-size:21px}.hint{display:none}.top{padding:14px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" aria-label="Interactive 3D portfolio"></canvas>
+<div class="top">
+ <div><span class="kicker">Spirit in the Machine</span><h1>Shana Campbell</h1><div class="sub">Signal, discernment, faith and the machine. Drag to orbit, tap a sphere to step in.</div></div>
+ <nav><a href="./">classic page</a><a href="https://youtube.com/@serenfund">YouTube</a><a href="https://www.instagram.com/shanascodes">Instagram</a></nav>
+</div>
+<div class="hint">Drag to orbit<br>Scroll to zoom<br>Tap a sphere</div>
+<div class="panel" id="panel" role="dialog" aria-live="polite"><button class="x" id="closeBtn" aria-label="Close">×</button><div id="pbody"></div></div>
+<div class="loading" id="loading">Loading the lab…</div>
+<div class="fallback" id="fallback"><ul>
+<li><strong>Signal</strong> · <a href="https://human-system-daily-c-we0i.bolt.host">Human Cybersecurity check-in</a></li>
+<li><strong>Discernment</strong> · <a href="https://shana-portfolio-reqv.vercel.app/xray">Blockchain X-Ray</a></li>
+<li><strong>Faith</strong> · <a href="https://shana-portfolio-reqv.vercel.app/lifestamp">Life Stamp (belief-based reflection)</a> · <a href="https://shana-portfolio-reqv.vercel.app/moon">Money Moon</a></li>
+<li><strong>The Machine</strong> · Signal and Noise (in progress)</li>
+<li><strong>Giving back</strong> · <a href="https://maveserenova.netlify.app">Mave Serenova</a></li>
+<li><strong>Hub</strong> · <a href="https://www.ascentspheres.store">Seren Fund</a> · <a href="https://theserenfundlibrary.substack.com">Library</a></li></ul></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas=document.getElementById('c');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false}); }catch(e){ document.getElementById('fallback').style.display='flex'; document.getElementById('loading').remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#05070b');
+scene.fog=new THREE.FogExp2('#05070b',0.045);
+const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,100);
+camera.position.set(0,2.2,9.5);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.dampingFactor=0.06;controls.enablePan=false;
+controls.minDistance=5;controls.maxDistance=14;controls.target.set(0,0.4,0);
+// lights
+scene.add(new THREE.AmbientLight('#8fb8c0',0.5));
+const key=new THREE.PointLight('#bffff1',2.2,30);key.position.set(3,5,6);scene.add(key);
+const rim=new THREE.PointLight('#ff4fa3',1.4,30);rim.position.set(-6,2,-4);scene.add(rim);
+// floor grid
+const grid=new THREE.GridHelper(40,60,0x1b4a48,0x0c2226);grid.position.y=-2.2;grid.material.transparent=true;grid.material.opacity=0.55;scene.add(grid);
+// particles
+const N=900,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3);
+for(let i=0;i<N;i++){pp[i*3]=(Math.random()-.5)*40;pp[i*3+1]=(Math.random()-.5)*16;pp[i*3+2]=(Math.random()-.5)*40;}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const particles=new THREE.Points(pg,new THREE.PointsMaterial({color:'#bffff1',size:0.03,transparent:true,opacity:0.7,depthWrite:false}));
+scene.add(particles);
+// centre book
+const bookGroup=new THREE.Group();scene.add(bookGroup);
+const bookMat=new THREE.MeshPhysicalMaterial({color:'#e4c57e',emissive:'#6b4f1e',emissiveIntensity:0.35,roughness:0.25,metalness:0.4,clearcoat:1,clearcoatRoughness:0.1});
+const book=new THREE.Mesh(new THREE.BoxGeometry(1.5,2,0.28),bookMat);book.position.y=0;book.scale.setScalar(0.55);bookGroup.add(book);
+const bookEdge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.5,2,0.28)),new THREE.LineBasicMaterial({color:'#fff3cf',transparent:true,opacity:0.6}));bookEdge.position.copy(book.position);bookEdge.scale.setScalar(0.55);bookGroup.add(bookEdge);bookGroup.position.set(0,2.6,-1.5);
+// spheres
+const items=[
+ {key:'signal',name:'Signal',color:'#3fe0c5',ang:0,r:0.62,tag:'Attention and intention',body:'Where attention and intention go. Human Cybersecurity reads human states like a system: bandwidth, emotion, habits, identity, noise.',links:[['Human Cybersecurity check-in','https://human-system-daily-c-we0i.bolt.host']]},
+ {key:'disc',name:'Discernment',color:'#ff4fa3',ang:1,r:0.52,tag:'Tell public from pitch',body:'Blockchain X-Ray explains public wallets in plain English on a test network (practice money). The Discernment Laws companion book covers the rest.',links:[['Blockchain X-Ray','https://shana-portfolio-reqv.vercel.app/xray']]},
+ {key:'faith',name:'Faith',color:'#e4c57e',ang:2,r:0.56,tag:'Belief and reflection',body:'Not a scientific test. Not financial advice. Belief held openly, across traditions, with love and giving back as the reason.',links:[['Life Stamp (belief-based)','https://shana-portfolio-reqv.vercel.app/lifestamp'],['Money Moon (nothing here predicts your future)','https://shana-portfolio-reqv.vercel.app/moon']]},
+ {key:'machine',name:'The Machine',color:'#ffb86b',ang:3,r:0.5,tag:'Sourced claims only',body:'What AI can and cannot do, who holds the power, and how to check a claim. Chapters are in progress.',links:[['Seren Fund hub','https://www.ascentspheres.store']]},
+ {key:'giving',name:'Giving back',color:'#8fd3ff',ang:4,r:0.55,tag:'Calm, safer tech',body:'Calm, safer tech for SEN children, young people at risk and vulnerable adults.',links:[['Mave Serenova','https://maveserenova.netlify.app']]}
+];
+const pickables=[book];const labels=[];
+const R=4.8;
+items.forEach((it,i)=>{
+  const g=new THREE.Group();
+  const m=new THREE.MeshPhysicalMaterial({color:it.color,emissive:it.color,emissiveIntensity:0.18,roughness:0.15,metalness:0.1,transmission:0.35,thickness:0.6,clearcoat:1,transparent:true,opacity:0.92});
+  const s=new THREE.Mesh(new THREE.SphereGeometry(it.r,48,32),m);g.add(s);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(it.r*1.55,0.008,8,120),new THREE.MeshBasicMaterial({color:it.color,transparent:true,opacity:0.5}));
+  ring.rotation.x=Math.PI/2.6;g.add(ring);
+  g.userData={item:it,base:i/items.length*Math.PI*2};
+  s.userData.item=it;pickables.push(s);
+  scene.add(g);
+  const el=document.createElement('div');el.className='label';el.innerHTML=it.name+'<small>'+it.tag+'</small>';document.body.appendChild(el);
+  labels.push({el,group:g});
+  it.group=g;
+});
+// placement
+const place=(t)=>{
+  items.forEach((it,i)=>{
+    const a=it.group.userData.base+t*0.12;
+    it.group.position.set(Math.sin(a)*R,Math.sin(a*2+i)*0.25,Math.cos(a)*R*0.9);
+    it.group.rotation.y+=0.002;
+  });
+};
+// panel
+const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
+function show(it){
+  pbody.innerHTML='<div class="tag">'+(it.tag||'')+'</div><h2>'+it.name+'</h2><p>'+it.body+'</p>'+it.links.map((l,i)=>'<a class="go'+(i?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' →</a>').join('');
+  panel.classList.add('on');
+}
+function hidePanel(){panel.classList.remove('on');}
+document.getElementById('closeBtn').onclick=hidePanel;
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let downAt=null;
+renderer.domElement.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY];});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
+  mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;
+  ray.setFromCamera(mouse,camera);
+  const hits=ray.intersectObjects(pickables,false);
+  if(!hits.length)return;
+  const h=hits[0].object;
+  if(h===book){show({name:'Spirit in the Machine',tag:'Signature book',body:'One frame for signal, discernment, faith and the machine. Companion books: Discernment Laws, Start Here, A Calm Guide to Identity (paused for revision).',links:[['Seren Fund Library (Substack)','https://theserenfundlibrary.substack.com'],['YouTube @serenfund','https://youtube.com/@serenfund']]});}
+  else show(h.userData.item);
+});
+// particles and stars drift
+const clock=new THREE.Clock();
+function tick(){
+  const t=clock.getElapsedTime();
+  if(!controls.enabled)return;
+  place(t);
+  book.rotation.y=Math.sin(t*0.4)*0.25;bookEdge.rotation.y=book.rotation.y;
+  particles.rotation.y=t*0.012;
+  controls.update();
+  labels.forEach(({el,group})=>{
+    const v=group.position.clone();v.y+=group.children[0].geometry.parameters.radius+0.22;v.project(camera);
+    el.style.left=((v.x+1)/2*innerWidth)+'px';el.style.top=((-v.y+1)/2*innerHeight)+'px';
+    el.style.opacity=v.z<1?0.95:0;el.style.transform='translate(-50%,-160%)';
+  });
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+document.getElementById('loading').style.opacity=0;setTimeout(()=>document.getElementById('loading').remove(),700);
+tick();
+</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"940f0902d04d4592bee7ec2f579fefea","spa":2}' crossorigin="anonymous"></script>
+</body></html>
