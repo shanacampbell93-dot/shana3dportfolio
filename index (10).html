@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shana Campbell · The Seren Fund</title><style>
+:root{--bg:#07090d;--panel:#0d1319;--line:#1e2a33;--ink:#d8f3ef;--dim:#7d9a9c;--teal:#3fe0c5;--mag:#ff4fa3;--amber:#ffb86b;--wood:#2a1d14;--wood2:#3a2818}
+*{box-sizing:border-box}
+body{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);min-height:100vh;background-image:radial-gradient(circle at 15% 10%,rgba(255,79,163,.10),transparent 40%),radial-gradient(circle at 85% 0%,rgba(63,224,197,.12),transparent 45%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);opacity:.35}
+a{color:var(--teal);text-decoration:none}a:hover{color:var(--mag)}
+header{max-width:1100px;margin:0 auto;padding:36px 28px 18px}
+.tag{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--teal);padding:3px 8px;margin-bottom:12px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:normal;font-size:2.4rem;margin:0}
+header p{margin:10px 0 0;color:var(--dim);font-size:.9rem}
+.room{max-width:1100px;margin:0 auto;padding:8px 28px 0;display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:end}
+.case{background:linear-gradient(180deg,var(--wood2),var(--wood));border:10px solid #140d08;border-bottom:18px solid #0d0804;padding:14px 16px 0;box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 0 30px rgba(255,184,107,.08)}
+.case h3{margin:0 0 6px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);font-weight:normal}
+.shelf{display:flex;align-items:flex-end;gap:4px;min-height:250px;padding:0 4px 0;border-bottom:8px solid #0d0804;margin-bottom:14px;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.spine{display:flex;width:26px;height:150px;background:linear-gradient(90deg,#0c1014,#1a232b 40%,#0c1014);border-top:3px solid var(--c);border-left:1px solid rgba(255,255,255,.08);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.spine span{writing-mode:vertical-rl;transform:rotate(180deg);margin:auto;font-size:.62rem;color:var(--c);white-space:nowrap;letter-spacing:.06em}
+.spine:hover{transform:translateY(-8px);box-shadow:0 0 16px var(--c)}
+.desk{position:relative;padding-bottom:10px}
+.monitor{background:#05080b;border:12px solid #1a2228;border-radius:8px 8px 4px 4px;padding:18px;box-shadow:0 0 40px rgba(63,224,197,.18),inset 0 0 50px rgba(63,224,197,.06);position:relative}
+.monitor::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px);pointer-events:none}
+.screen-title{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.screen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;align-items:center;justify-content:center;text-align:center;min-height:58px;border:1px solid var(--teal);background:rgba(63,224,197,.06);color:var(--ink);padding:8px;font-size:.8rem;box-shadow:0 0 12px rgba(63,224,197,.15)}
+.tile:hover{border-color:var(--mag);color:var(--mag);box-shadow:0 0 14px rgba(255,79,163,.35)}
+.stand{width:90px;height:26px;margin:0 auto;background:linear-gradient(#1a2228,#0a0f13);border-radius:0 0 6px 6px}
+.base{width:200px;height:10px;margin:0 auto;background:#0a0f13;border-radius:4px}
+.lamp{position:absolute;right:-6px;top:-30px;width:60px;height:70px;font-size:.6rem;color:var(--dim)}
+section{max-width:1100px;margin:0 auto;padding:20px 28px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+section h2{grid-column:1/-1;font-weight:normal;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:6px 0 0;border-bottom:1px solid var(--line);padding-bottom:6px}
+.card{background:var(--panel);border:1px solid var(--line);padding:14px 16px;position:relative}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:10px;height:10px;border-left:2px solid var(--mag);border-top:2px solid var(--mag)}
+ul{list-style:none;padding:0;margin:0}li{padding:7px 0;border-bottom:1px dotted var(--line);font-size:.86rem}li:last-child{border-bottom:0}
+li small{color:var(--dim)}
+footer{text-align:center;font-size:.74rem;color:var(--dim);padding:24px 0 36px;border-top:1px dashed var(--line);max-width:1100px;margin:0 auto}
+@media (max-width:820px){.room{grid-template-columns:1fr}}
+</style></head><body>
+<header><span class="tag">Signal Room · open</span><h1>Shana Campbell</h1><p>The Seren Fund · Ascent Spheres · Mave Serenova · Tech by Sha</p></header>
+<main class="room" aria-label="Library, bookcase and computer">
+<div class="case"><h3>Bookcase · Kindle UK</h3><div class="shelf"><a class="spine" href="https://www.amazon.co.uk/dp/B0HRCK7KYT" style="--c:#3fe0c5;height:$((0))px" title="Identity Focus"><span>Identity Focus</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0HRCGT767" style="--c:#ffb86b;height:226px" title="Signals From the Future Self"><span>Signals From the Future Self</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0GTXDV6SB" style="--c:#3fe0c5;height:242px" title="Calm Guide to Identity"><span>Calm Guide to Identity</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0GCQ6VXQC" style="--c:#ff4fa3;height:210px" title="Discernment Laws"><span>Discernment Laws</span></a></div><div class="shelf"><a class="spine" href="https://www.amazon.co.uk/dp/B0FHGJG3CR" style="--c:#ffb86b;height:210px" title="Trap Tech"><span>Trap Tech</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0FHGDG6MZ" style="--c:#ff4fa3;height:226px" title="Spirit File"><span>Spirit File</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0DFTNQRW6" style="--c:#3fe0c5;height:242px" title="Shana's Guide to Prosperity"><span>Shana's Guide to Prosperity</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0DFJB3MGM" style="--c:#ffb86b;height:210px" title="Authenticity"><span>Authenticity</span></a></div><div class="shelf"><a class="spine" href="https://www.amazon.co.uk/dp/B0DF79FLDM" style="--c:#ff4fa3;height:210px" title="Nutrition Journal"><span>Nutrition Journal</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0DF69TWS8" style="--c:#3fe0c5;height:226px" title="Parasite Pit Stop"><span>Parasite Pit Stop</span></a><a class="spine" href="https://www.amazon.co.uk/dp/B0DDTTMN37" style="--c:#ffb86b;height:242px" title="Sacred Routines"><span>Sacred Routines</span></a></div></div>
+<div class="desk"><div class="monitor"><p class="screen-title">Project desk · open a project</p><div class="screen"><a class="tile" href="https://shana-portfolio-reqv.vercel.app/lifestamp">Life Stamp</a><a class="tile" href="https://shana-portfolio-reqv.vercel.app/moon">Money Moon</a><a class="tile" href="https://shana-portfolio-reqv.vercel.app/xray">Blockchain X-Ray</a><a class="tile" href="https://human-system-daily-c-we0i.bolt.host">Human Cybersecurity</a><a class="tile" href="https://maveserenova.netlify.app">Mave Serenova</a><a class="tile" href="https://www.ascentspheres.store">Seren Fund Hub</a></div></div><div class="stand"></div><div class="base"></div></div>
+</main>
+<section>
+<h2>Books</h2>
+<div class="card"><ul><li><a href="https://www.amazon.co.uk/dp/B0HRCK7KYT">Identity Focus</a></li><li><a href="https://www.amazon.co.uk/dp/B0HRCGT767">Signals From the Future Self</a></li><li><a href="https://www.amazon.co.uk/dp/B0GTXDV6SB">Calm Guide to Identity</a></li><li><a href="https://www.amazon.co.uk/dp/B0GCQ6VXQC">Discernment Laws</a></li><li><a href="https://www.amazon.co.uk/dp/B0FHGJG3CR">Trap Tech</a></li><li><a href="https://www.amazon.co.uk/dp/B0FHGDG6MZ">Spirit File</a></li><li><a href="https://www.amazon.co.uk/dp/B0DFTNQRW6">Shana's Guide to Prosperity</a></li><li><a href="https://www.amazon.co.uk/dp/B0DFJB3MGM">Authenticity</a></li><li><a href="https://www.amazon.co.uk/dp/B0DF79FLDM">Nutrition Journal</a></li><li><a href="https://www.amazon.co.uk/dp/B0DF69TWS8">Parasite Pit Stop</a></li><li><a href="https://www.amazon.co.uk/dp/B0DDTTMN37">Sacred Routines</a></li></ul></div>
+<h2>Writing and channels</h2>
+<div class="card"><ul>
+<li><a href="https://theserenfundlibrary.substack.com">Seren Fund Library (Substack)</a></li>
+<li><a href="https://maveserenova.substack.com">Tech, taught gently (Substack)</a></li>
+<li><a href="https://youtube.com/@theserenfund">YouTube @theserenfund</a></li>
+<li><a href="https://www.instagram.com/shanascodes">Instagram @shanascodes</a></li></ul></div>
+<h2>Free and paid</h2>
+<div class="card"><ul>
+<li><a href="https://serenfund.gumroad.com">Gumroad: Soft Reset, Trap Tech Bundle, Seren's Crown, Digital Trap Exit (free)</a></li>
+<li><a href="https://tally.so/r/rjWoRR">Free resources form</a></li>
+<li><a href="https://github.com/shanacampbell93-dot">GitHub</a></li></ul></div>
+<h2>Sites</h2>
+<div class="card"><ul>
+<li><a href="https://www.ascentspheres.store">Seren Fund hub</a></li>
+<li><a href="https://ascentspheres.wordpress.com">Ascent Spheres blog</a></li>
+<li><a href="https://shana-portfolio-reqv.vercel.app">Portfolio</a></li></ul></div>
+</section>
+<footer>Calm, ethical tech for the people it leaves behind.</footer>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"940f0902d04d4592bee7ec2f579fefea","spa":2}' crossorigin="anonymous"></script>
+</body></html>
