@@ -28,13 +28,13 @@ nav a{color:var(--teal);text-decoration:none;font-size:12px;margin-left:14px}
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 </head><body>
 <canvas id="c" aria-label="Signal Lounge: a 3D lounge with hotspots"></canvas>
-<div class="top"><div><span class="kicker">Spirit in the Machine</span><h1>Shana Campbell</h1><div class="sub">Step into the Signal Lounge. Look around, then tap the laptop, the shelf, the screen, the counter, the wall or the sofa.</div></div><nav><a href="../">classic page</a><a href="https://youtube.com/@serenfund">YouTube</a><a href="https://www.instagram.com/shanascodes">Instagram</a></nav></div>
+<div class="top"><div><span class="kicker">Spirit in the Machine</span><h1>Shana Campbell</h1><div class="sub">Step into the Signal Lounge. Look around, then tap the laptop, the book, the screen, the counter, the wall or the sofa.</div></div><nav><a href="../">classic page</a><a href="https://youtube.com/@serenfund">YouTube</a><a href="https://www.instagram.com/shanascodes">Instagram</a></nav></div>
 <div class="hint">Drag to look around<br>Tap a hotspot</div>
 <div class="panel" id="panel"><button class="x" id="closeBtn" aria-label="Close">×</button><div id="pbody"></div></div>
 <div class="fallback" id="fallback"><ul>
 <li><strong>Laptop</strong> · <a href="https://human-system-daily-c-we0i.bolt.host">Human Cybersecurity check-in</a></li>
 <li><strong>Wall screen</strong> · <a href="https://shana-portfolio-reqv.vercel.app/xray">Blockchain X-Ray</a></li>
-<li><strong>Shelf</strong> · Books: Spirit in the Machine (signature), Discernment Laws, Start Here</li>
+<li><strong>Book corner</strong> · <a href="./spirit-book.html">Spirit in the Machine (preview)</a></li>
 <li><strong>Counter lamp</strong> · <a href="https://shana-portfolio-reqv.vercel.app/lifestamp">Life Stamp (belief-based)</a> · <a href="https://shana-portfolio-reqv.vercel.app/moon">Money Moon</a></li>
 <li><strong>Sofa cushion</strong> · <a href="https://maveserenova.netlify.app">Mave Serenova (giving back)</a></li>
 <li><strong>Bar sign</strong> · <a href="https://www.ascentspheres.store">Seren Fund hub</a></li></ul></div>
@@ -81,10 +81,18 @@ const mag=new THREE.PointLight('#ff4fa3',0.9,7);mag.position.set(3,1.6,-2.5);sce
 // bar counter (back-left)
 const counter=new THREE.Mesh(new THREE.BoxGeometry(3.2,1.05,0.7),mat('#2a1d14',0.5));counter.position.set(-2.2,0.525,-3.0);counter.castShadow=true;scene.add(counter);
 const top=new THREE.Mesh(new THREE.BoxGeometry(3.3,0.06,0.8),mat('#3a2a1c',0.3,0.2));top.position.set(-2.2,1.08,-3.0);scene.add(top);
-// shelf (right back wall)
-const shelf=new THREE.Mesh(new THREE.BoxGeometry(2.6,2.2,0.35),mat('#1d160f',0.7));shelf.position.set(2.7,1.3,-3.6);scene.add(shelf);
-const bookCols=['#3fe0c5','#ff4fa3','#ffb86b','#e4c57e','#8fd3ff','#c9a0ff'];
-for(let r=0;r<4;r++)for(let i=0;i<9;i++){const bk=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.3,0.22),mat(bookCols[(r*3+i)%bookCols.length],0.6));bk.position.set(2.7-1.1+i*0.27,0.35+r*0.5,-3.42);scene.add(bk);}
+// book corner: one book on a lit stand
+const shelf=new THREE.Group();shelf.position.set(2.7,0,-2.7);shelf.rotation.y=-0.35;scene.add(shelf);
+const part=(g,m,y,z=0)=>{const x=new THREE.Mesh(g,m);x.position.set(0,y,z);x.castShadow=true;shelf.add(x);return x;};
+part(new THREE.CylinderGeometry(0.34,0.42,1,32),mat('#1d160f',0.5),0.5);
+const cv=document.createElement('canvas');cv.width=512;cv.height=720;const g=cv.getContext('2d');
+g.fillStyle='#0d2a2c';g.fillRect(0,0,512,720);g.strokeStyle='#e4c57e';g.lineWidth=8;g.strokeRect(28,28,456,664);
+g.fillStyle='#f3dfa8';g.textAlign='center';g.font='72px Georgia,serif';['Spirit','in the','Machine'].forEach((t,i)=>g.fillText(t,256,230+i*92));
+g.font='34px Georgia,serif';g.fillText('Shana Campbell',256,630);
+const tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+const gold=mat('#e4c57e',0.5,0.3),face=new THREE.MeshBasicMaterial({map:tex});
+part(new THREE.BoxGeometry(0.56,0.78,0.11),[gold,gold,gold,gold,face,gold],1.4);
+const lamp=new THREE.PointLight('#ffdca0',2.4,3.5,1.5);lamp.position.set(0,2.3,0.5);shelf.add(lamp);
 // cafe tables with laptops (centre-left and centre-right)
 const table=(x,z)=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.06,32),mat('#2c2118',0.4,0.1));t.position.set(x,0.85,z);t.castShadow=true;scene.add(t);const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.08,0.85,12),mat('#15100b'));leg.position.set(x,0.42,z);scene.add(leg);};
 table(-1.7,0.6);table(1.8,0.4);
@@ -110,30 +118,34 @@ const sign=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.34,0.04),new THREE.MeshBas
 const spots=[
  {obj:laptop,name:'Signal',tag:'Laptop · Signal',color:'#3fe0c5',body:'Where attention and intention go. Human Cybersecurity reads human states like a system: bandwidth, emotion, habits, identity, noise.',links:[['Human Cybersecurity check-in','https://human-system-daily-c-we0i.bolt.host']]},
  {obj:tv,name:'Discernment',tag:'Wall screen · Discernment',color:'#ff4fa3',body:'Tell public from pitch. Blockchain X-Ray explains wallets in plain English on a test network (practice money).',links:[['Blockchain X-Ray','https://shana-portfolio-reqv.vercel.app/xray']]},
- {obj:shelf,name:'Books',tag:'Shelf · Books',color:'#ffb86b',body:'Spirit in the Machine is the signature book: signal, discernment, faith and the machine. Companions: Discernment Laws, Start Here, A Calm Guide to Identity (paused for revision).',links:[['Seren Fund Library (Substack)','https://theserenfundlibrary.substack.com'],['YouTube @serenfund','https://youtube.com/@serenfund']]},
+ {obj:shelf,name:'Spirit in the Machine',tag:'Book corner',color:'#ffb86b',body:'Faith, attention and technology in a calm age. My new book, still being written.',links:[['Read a preview','./spirit-book.html']]},
  {obj:crystal,name:'Faith',tag:'Counter · Faith',color:'#e4c57e',body:'Belief held openly, across traditions, with love and giving back as the reason. Not a scientific test, not financial advice.',links:[['Life Stamp (belief-based)','https://shana-portfolio-reqv.vercel.app/lifestamp'],['Money Moon (nothing here predicts your future)','https://shana-portfolio-reqv.vercel.app/moon']]},
  {obj:cushion,name:'Giving back',tag:'Sofa · Giving back',color:'#8fd3ff',body:'Calm, safer tech for SEN children, young people at risk and vulnerable adults.',links:[['Mave Serenova','https://maveserenova.netlify.app']]},
  {obj:sign,name:'Hub',tag:'Bar sign · The Seren Fund',color:'#e4c57e',body:'The Seren Fund is the umbrella: Ascent Spheres, Mave Serenova and Tech by Sha sit inside it.',links:[['Seren Fund hub','https://www.ascentspheres.store'],['Library','https://theserenfundlibrary.substack.com']]}
 ];
 const pickables=[];spots.forEach(s=>{s.obj.traverse(o=>{if(o.isMesh){o.userData.spot=s;pickables.push(o);}});});
 spots.forEach(s=>{const el=document.createElement('div');el.className='tag';el.textContent=s.tag;el.style.color=s.color;document.body.appendChild(el);s.el=el;
- const p=new THREE.Vector3();s.obj.getWorldPosition(p);s.anchor=p.add(new THREE.Vector3(0,0.35,0));});
+ const p=new THREE.Vector3();s.obj.getWorldPosition(p);s.anchor=p.add(new THREE.Vector3(0,s.obj===shelf?1.95:0.35,0));});
 const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
-function show(s){pbody.innerHTML='<div class="t">'+s.tag+'</div><h2>'+s.name+'</h2><p>'+s.body+'</p>'+s.links.map((l,i)=>'<a class="go'+(i?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' →</a>').join('');panel.classList.add('on');}
-document.getElementById('closeBtn').onclick=()=>panel.classList.remove('on');
+function show(s){pbody.innerHTML='<div class="t">'+s.tag+'</div><h2>'+s.name+'</h2><p>'+s.body+'</p>'+s.links.map((l,i)=>'<a class="go'+(i?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' →</a>').join('');panel.classList.add('on');go=s.obj===shelf?book:home;}
+document.getElementById('closeBtn').onclick=()=>{panel.classList.remove('on');go=home;};
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);const h=ray.intersectObjects(pickables,false);if(h.length&&h[0].object.userData.spot)show(h[0].object.userData.spot);});
+const view=(p,t)=>({p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)});
+const home=view([0,1.6,4.6],[0,1.3,-1.2]),book=view([1.7,1.65,-0.4],[2.5,1.15,-2.7]);let go=null;
+renderer.domElement.addEventListener('pointerdown',()=>{go=null;});
 const clock=new THREE.Clock();
 function tick(){
  const t=clock.getElapsedTime();
  laptop.rotation.y=0.3+Math.sin(t*0.6)*0.03;
  warm.intensity=2.2+Math.sin(t*1.3)*0.08;
+ if(go){camera.position.lerp(go.p,0.06);controls.target.lerp(go.t,0.06);}
  controls.update();
  spots.forEach(s=>{const v=s.anchor.clone().project(camera);const on=v.z<1;s.el.style.display=on?'block':'none';s.el.style.left=((v.x+1)/2*innerWidth)+'px';s.el.style.top=((-v.y+1)/2*innerHeight)+'px';});
  renderer.render(scene,camera);requestAnimationFrame(tick);
 }
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 tick();
-</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"940f0902d04d4592bee7ec2f579fefea","spa":2}' crossorigin="anonymous"></script>
+</script>
 </body></html>
