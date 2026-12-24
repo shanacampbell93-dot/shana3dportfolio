@@ -114,12 +114,14 @@ const pot=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.12,0.3,24),mat('#c9d4
 const leaves=new THREE.Mesh(new THREE.SphereGeometry(0.28,24,16),mat('#2f8a72',0.9));leaves.position.set(-1.6,1.65,-3.0);leaves.scale.set(1,1.3,1);scene.add(leaves);
 // bar sign (back wall, Seren Fund)
 const sign=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.34,0.04),new THREE.MeshBasicMaterial({color:'#e4c57e'}));sign.position.set(-2.2,2.4,-3.95);scene.add(sign);
+// moon above the faith corner
+const moon=new THREE.Mesh(new THREE.SphereGeometry(0.2,32,24),new THREE.MeshBasicMaterial({color:'#f1e6c4'}));moon.position.set(-3.3,2.0,-3.4);scene.add(moon);
 // hotspots
 const spots=[
  {obj:laptop,name:'Signal',tag:'Laptop · Signal',color:'#3fe0c5',body:'Where attention and intention go. Human Cybersecurity reads human states like a system: bandwidth, emotion, habits, identity, noise.',links:[['Human Cybersecurity check-in','https://human-system-daily-c-we0i.bolt.host']]},
  {obj:tv,name:'Discernment',tag:'Wall screen · Discernment',color:'#ff4fa3',body:'Tell public from pitch. Blockchain X-Ray explains wallets in plain English on a test network (practice money).',links:[['Blockchain X-Ray','https://shana-portfolio-reqv.vercel.app/xray']]},
  {obj:shelf,name:'Spirit in the Machine',tag:'Book corner',color:'#ffb86b',body:'Faith, attention and technology in a calm age. My new book, still being written.',links:[['Read a preview','./spirit-book.html']]},
- {obj:crystal,name:'Faith',tag:'Counter · Faith',color:'#e4c57e',body:'Belief held openly, across traditions, with love and giving back as the reason. Not a scientific test, not financial advice.',links:[['Life Stamp (belief-based)','https://shana-portfolio-reqv.vercel.app/lifestamp'],['Money Moon (nothing here predicts your future)','https://shana-portfolio-reqv.vercel.app/moon']]},
+ {obj:crystal,name:'Human design, stars and moon',tag:'Faith corner',color:'#e4c57e',body:'Life Stamp reads your Human Design and birth chart. Money Moon pairs moon cycles with numerology money numbers. Belief-based, not scientific or financial advice.',links:[['Human design and birth chart','https://shana-portfolio-reqv.vercel.app/lifestamp'],['Numerology and Money Moon','https://shana-portfolio-reqv.vercel.app/moon']]},
  {obj:cushion,name:'Giving back',tag:'Sofa · Giving back',color:'#8fd3ff',body:'Calm, safer tech for SEN children, young people at risk and vulnerable adults.',links:[['Mave Serenova','https://maveserenova.netlify.app']]},
  {obj:sign,name:'Hub',tag:'Bar sign · The Seren Fund',color:'#e4c57e',body:'The Seren Fund is the umbrella: Ascent Spheres, Mave Serenova and Tech by Sha sit inside it.',links:[['Seren Fund hub','https://www.ascentspheres.store'],['Library','https://theserenfundlibrary.substack.com']]}
 ];
@@ -127,13 +129,13 @@ const pickables=[];spots.forEach(s=>{s.obj.traverse(o=>{if(o.isMesh){o.userData.
 spots.forEach(s=>{const el=document.createElement('div');el.className='tag';el.textContent=s.tag;el.style.color=s.color;document.body.appendChild(el);s.el=el;
  const p=new THREE.Vector3();s.obj.getWorldPosition(p);s.anchor=p.add(new THREE.Vector3(0,s.obj===shelf?1.95:0.35,0));});
 const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
-function show(s){pbody.innerHTML='<div class="t">'+s.tag+'</div><h2>'+s.name+'</h2><p>'+s.body+'</p>'+s.links.map((l,i)=>'<a class="go'+(i?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' →</a>').join('');panel.classList.add('on');go=s.obj===shelf?book:home;}
+function show(s){pbody.innerHTML='<div class="t">'+s.tag+'</div><h2>'+s.name+'</h2><p>'+s.body+'</p>'+s.links.map((l,i)=>'<a class="go'+(i?' alt':'')+'" href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+' →</a>').join('');panel.classList.add('on');go=s.obj===shelf?book:s.obj===crystal?faith:home;}
 document.getElementById('closeBtn').onclick=()=>{panel.classList.remove('on');go=home;};
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null;
 renderer.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
 renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);const h=ray.intersectObjects(pickables,false);if(h.length&&h[0].object.userData.spot)show(h[0].object.userData.spot);});
 const view=(p,t)=>({p:new THREE.Vector3(...p),t:new THREE.Vector3(...t)});
-const home=view([0,1.6,4.6],[0,1.3,-1.2]),book=view([1.7,1.65,-0.4],[2.5,1.15,-2.7]);let go=null;
+const home=view([0,1.6,4.6],[0,1.3,-1.2]),book=view([1.7,1.65,-0.4],[2.5,1.15,-2.7]);let go=null;const faith=view([-1.9,1.75,-0.6],[-2.7,1.45,-3]);
 renderer.domElement.addEventListener('pointerdown',()=>{go=null;});
 const clock=new THREE.Clock();
 function tick(){
