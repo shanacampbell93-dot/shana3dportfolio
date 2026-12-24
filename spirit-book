@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spirit in the Machine · Shana Campbell</title>
+<style>
+:root{--bg:#07090d;--ink:#2a2420;--paper:#f7f1e6;--leather:#2a1d14;--gold:#c9a86a;--teal:#3fe0c5;--mag:#ff4fa3;--dim:#8a8a8a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#13202a,var(--bg) 70%);color:#d8f3ef;font-family:Georgia,"Times New Roman",serif}
+a{color:var(--teal)}
+header{position:absolute;top:0;left:0;right:0;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;letter-spacing:.08em;z-index:5}
+header a{text-decoration:none;border-bottom:1px dotted var(--teal)}
+.stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;perspective:1800px}
+.book{position:relative;width:min(640px,92vw);height:min(440px,64vh);transform-style:preserve-3d;transform:rotateX(8deg) rotateY(-12deg);transition:transform .8s ease}
+.book.opened{transform:rotateX(4deg) rotateY(0deg)}
+.board{position:absolute;inset:0;background:var(--paper);box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 40px rgba(120,90,40,.15);border-radius:4px}
+.spineback{position:absolute;top:0;bottom:0;left:-14px;width:28px;background:linear-gradient(90deg,#120a05,var(--leather));transform:rotateY(-90deg);transform-origin:right;border-radius:3px 0 0 3px}
+.cover{position:absolute;inset:0;background:linear-gradient(135deg,#3a2818,var(--leather) 60%,#1a110b);transform-origin:left center;transition:transform 1s cubic-bezier(.6,.1,.3,1);transform-style:preserve-3d;border-radius:4px 8px 8px 4px;cursor:pointer;box-shadow:inset 6px 0 12px rgba(0,0,0,.5)}
+.cover.open{transform:rotateY(-172deg)}
+.cover .front,.cover .inside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px}
+.cover .inside{transform:rotateY(180deg);background:var(--paper);color:var(--ink);justify-content:flex-start;padding:22px;font-size:.82rem;overflow-y:auto}
+.front h1{font-weight:normal;font-size:2.2rem;margin:0;color:var(--gold);letter-spacing:.04em}
+.front p{margin:10px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#d9c7a7}
+.front .tag{margin-top:26px;border:1px solid var(--gold);padding:4px 10px;font-size:.66rem;color:var(--gold)}
+.leaf{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.6,.1,.3,1);pointer-events:none}
+.leaf .f,.leaf .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper);color:var(--ink);padding:26px 24px 34px;overflow-y:auto;scrollbar-width:thin;font-size:.8rem;line-height:1.5;pointer-events:auto;box-shadow:inset 10px 0 18px -14px rgba(0,0,0,.35)}
+.leaf .b{transform:rotateY(180deg)}
+.leaf.turned{transform:rotateY(-180deg)}
+.page h2{font-weight:normal;font-size:1.05rem;margin:0 0 10px;color:#5a3e28;border-bottom:1px solid #d6c6a6;padding-bottom:6px}
+.page p{margin:0 0 8px}
+.page ul,.page ol{margin:0 0 8px;padding-left:18px}
+.page table{border-collapse:collapse;width:100%;font-size:.7rem}
+.page td{border:1px solid #d6c6a6;padding:3px 5px;vertical-align:top}
+.page strong{color:#3b2a1c}
+.folio{position:absolute;bottom:8px;font-family:ui-monospace,Menlo,monospace;font-size:.6rem;color:#8a7a62}
+.controls{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:14px;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;z-index:5}
+.controls button{background:transparent;color:var(--teal);border:1px solid var(--teal);padding:7px 14px;cursor:pointer;font:inherit}
+.controls button:disabled{opacity:.3;cursor:default}
+.controls span{align-self:center;color:var(--dim)}
+.note{position:absolute;bottom:64px;width:100%;text-align:center;font-family:ui-monospace,Menlo,monospace;font-size:.7rem;color:var(--dim);padding:0 16px}
+@media (max-width:640px){.book{height:70vh}.leaf .f,.leaf .b{font-size:.72rem;padding:18px 14px}}
+.book:not(.opened) #leaves{visibility:hidden}
+</style></head><body>
+<header><span>SPIRIT IN THE MACHINE · PREVIEW</span><a href="./lounge.html">← back to the lounge</a></header>
+<div class="stage"><div class="book" id="book">
+ <div class="spineback"></div>
+ <div class="board"></div>
+ <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open the book">
+   <div class="front"><h1>Spirit in the Machine</h1><p>Faith, attention and technology in a calm age</p><p style="margin-top:14px">Shana Campbell</p><span class="tag">PREVIEW</span></div>
+   <div class="inside"><strong>Read this first</strong><br><br>This is a personal book, not medical, psychological, legal or financial advice. Samaritans 116 123. Claims are marked as documented, reported, belief or unsupported.</div>
+ </div>
+ <div id="leaves"></div>
+</div></div>
+<div class="note" id="note">Click the cover to open. Use the arrows or ← → keys to turn pages.</div>
+<div class="controls"><button id="prev" disabled>← Prev</button><span id="count"></span><button id="next">Next →</button></div>
+<script>
+var PAGES = [{"title": "Faith, Attention and Technology in a Calm Age", "html": "<p><strong>By Shana Campbell \u00b7 The Seren Fund<\/strong><\/p>"}, {"title": "Before You Begin", "html": "<p>This book is about the feeling that technology and spirit are pulling at you at the same time. It's written from my own life: coding as a child and as an adult, a lot of years of searching, and a faith I keep questioning and keep coming back to.<\/p><p>It covers four things: attention, discernment, faith, and the machine. It's not a security manual, a religious rulebook, or a promise. It doesn't promise results from thought, ritual or money. It doesn't offer cures.<\/p><p>Where I say what I believe, I'll say so. Where a fact is documented, I'll say where it comes from. Where a claim is only a story people tell, I'll call it that.<\/p><p><strong>Four kinds of claim you'll see in this book<\/strong><br>- <strong>Documented:<\/strong> backed by a regulator, a university, a company's technical paper, or a court record.<br>- <strong>Reported:<\/strong> backed by reputable journalism or expert commentary.<br>- <strong>Belief:<\/strong> my faith, or a view I hold. Yours may be different, and that's okay.<br>- <strong>Unsupported:<\/strong> a claim with no evidence behind it. I'll show you why it spreads, not ask you to accept it.<\/p><p><strong>If you're struggling:<\/strong> Samaritans are on 116 123, free, any time. NHS 111 is there for urgent medical advice. Your GP is the place for ongoing health concerns.<\/p><p>## Part One: Signal<\/p>"}, {"title": "Chapter 1: The Machine in the Room", "html": "<p>Technology can feel spiritual. The glow of a screen at night, the feed that seems to know what you need, the app that says it understands you. Some of that feeling is design. Some of it is a longing that's older than any app.<\/p><p>I don't think the feeling is stupid. I think it deserves a careful look, not a sermon and not a sales pitch.<\/p><p><strong>Try this:<\/strong> Write down one thing you loved doing as a child. Notice whether you still do any version of it.<\/p>"}, {"title": "Chapter 2: Attention Is Sacred", "html": "<p>My phone starts showing me stuff and sucking me in more and more. Then it's bedtime and I'm still scrolling, and the thing I was going to pray about, or read, or write down, is gone.<\/p><p>I used to think being distracted was a small thing. It isn't. Attention is the thing I give my life to. If I give it to whatever is loudest, I'm not giving it to God, to the people I love, or to the work I actually enjoy.<\/p><p><strong>What I've started doing<\/strong><br>- Charging my phone outside the bedroom.<br>- Turning off notifications after a set time at night.<br>- Swapping the last ten minutes of scrolling for a page of reading, a short prayer, or my journal.<\/p><p>These aren't perfect. Some nights I still pick the phone up. But I notice it now, and that's where the change starts.<\/p><p><strong>Try this<\/strong><br>1. What do I reach for first in the morning and last at night?<br>2. What do I feel after ten minutes of scrolling, and after ten minutes of reading or praying?<br>3. What is one change I'll make this week?<\/p>"}, {"title": "More to come", "html": "<p>This is a preview. The full book is still being written.<\/p>"}];
+var book=document.getElementById('book'), cover=document.getElementById('cover'), leavesEl=document.getElementById('leaves');
+var prevBtn=document.getElementById('prev'), nextBtn=document.getElementById('next'), count=document.getElementById('count'), note=document.getElementById('note');
+var leaves=[], turned=0, opened=false;
+// each leaf holds two pages: front = PAGES[2i], back = PAGES[2i+1]
+var spreads=Math.ceil(PAGES.length/2);
+for(var i=0;i<spreads;i++){
+  var leaf=document.createElement('div'); leaf.className='leaf'; leaf.style.zIndex=spreads-i;
+  var f=PAGES[i*2]||{title:'',html:''}, b=PAGES[i*2+1]||{title:'',html:''};
+  leaf.innerHTML='<div class="f page"><h2>'+esc(f.title)+'</h2>'+f.html+'<div class="folio">'+(i*2+1)+'</div></div>'+
+                 '<div class="b page"><h2>'+esc(b.title)+'</h2>'+b.html+'<div class="folio">'+(i*2+2)+'</div></div>';
+  leavesEl.appendChild(leaf); leaves.push(leaf);
+}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+function render(){
+  prevBtn.disabled = !opened || turned===0;
+  nextBtn.disabled = !opened || turned>=spreads;
+  count.textContent = !opened ? '' : (turned===0 ? 'cover' : 'pages '+(turned*2-1)+'–'+(turned*2) );
+  if(turned>=spreads) count.textContent='end';
+}
+function openBook(){ if(opened) return; opened=true; cover.classList.add('open'); book.classList.add('opened'); note.textContent='Use the arrows or ← → keys to turn pages.'; setTimeout(render,400); }
+function next(){ if(!opened){openBook();return;} if(turned<spreads){ leaves[turned].classList.add('turned'); turned++; } render(); }
+function prev(){ if(turned>0){ turned--; leaves[turned].classList.remove('turned'); } render(); }
+cover.addEventListener('click',openBook);
+cover.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') openBook(); });
+nextBtn.addEventListener('click',next); prevBtn.addEventListener('click',prev);
+document.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') next(); if(e.key==='ArrowLeft') prev(); });
+render();
+</script>
+</body></html>
