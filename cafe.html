@@ -1,0 +1,75 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shana Campbell · Studio Café</title>
+<style>
+:root{--ink:#161412;--wine:#7a1f3d;--forest:#1f4d36;--brass:#9a7626}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#fff,#fbf1ee 55%,#eef3ea);font-family:system-ui,sans-serif;color:var(--ink)}
+canvas{position:fixed;inset:0;touch-action:none}
+header{position:fixed;top:14px;left:16px;right:16px;pointer-events:none}h1{font:400 28px Georgia,serif;margin:0}header p{margin:4px 0;font-size:14px}
+nav{position:fixed;bottom:12px;left:8px;right:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+button,.go{border:1px solid #ddd3c8;background:#fff;border-radius:99px;padding:9px 14px;font:600 13px system-ui;cursor:pointer;color:var(--ink);text-decoration:none}
+#panel{position:fixed;left:10px;right:10px;bottom:175px;max-width:420px;max-height:48vh;overflow:auto;background:#fffffff2;border-radius:18px;padding:18px;box-shadow:0 14px 40px #0002;display:none}
+#panel h2{font:400 22px Georgia,serif;margin:0 0 6px}#panel a{display:block;margin-top:8px}#x{float:right}
+.tag{position:fixed;transform:translate(-50%,-100%);font-size:11px;padding:5px 9px;white-space:nowrap}
+</style></head><body>
+<header><h1>Shana Campbell</h1><p>Welcome in. What are you here for? Tap a station.</p></header>
+<div id="panel"><button id="x" aria-label="Close">✕</button><div id="body"></div></div>
+<nav id="nav"></nav>
+<script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
+<script>
+const P='https://shana-portfolio-reqv.vercel.app/';
+const money=['Money Moon: money and moon planner',P+'moon'];
+const W=[
+{n:'Library',c:'#7a1f3d',p:[-3.6,0,-3],k:'books',t:'Learn: the Seren Fund library and my book.',l:[['The Seren Fund Library','https://theserenfundlibrary.substack.com'],['Resources','https://serenfund.gumroad.com'],['Preview Spirit in the Machine','./spirit-book.html']]},
+{n:'Screening room',c:'#161412',p:[0,0,-3.4],k:'screen',t:'Watch and listen: my videos and podcast will live here.',l:[['My YouTube','https://youtube.com/@serenfund']]},
+{n:'Computer bar',c:'#1f4d36',p:[3.6,0,-3],k:'pcs',t:'Try the tech I build (Ascent Spheres).',l:[['Proof of Creation',P+'proof'],['Blockchain X-ray',P+'xray'],['Start a crypto wallet',P+'start'],['Ascent Spheres','https://ascentspheres.wordpress.com']]},
+{n:'Quiet room',c:'#8a9a7b',p:[-3.6,0,.6],k:'sofa',t:'Get support: calm tools from Mave Serenova.',l:[['Calm tech','https://maveserenova.netlify.app'],['Human Cybersecurity check-in','https://human-system-daily-c-we0i.bolt.host'],['Newsletter','https://maveserenova.substack.com']]},
+{n:'Tools & Planning',c:'#c9a24b',p:[0,0,0],k:'bench',t:'Free tools to help you plan and try ideas. Not financial advice.',l:[money]},
+{n:'Moon nook',c:'#3b3156',p:[3.6,0,.6],k:'moon',t:'Faith and reflection. Belief-based, not scientific advice.',l:[['Life Stamp: human design and birth chart',P+'lifestamp'],money]},
+{n:'Podcast studio',c:'#b4486a',p:[-2.85,0,3.3],k:'pod',t:'Where I record. Episodes will play here.',l:[['My YouTube','https://youtube.com/@serenfund']]}];
+const $=id=>document.getElementById(id);let pick=-1,fly=false;
+function show(i){pick=i;fly=true;const w=W[i];if(!w){$('panel').style.display='none';return;}
+$('body').innerHTML=`<h2 style="color:${w.c}">${w.n}</h2><div>${w.t}</div>`+w.l.map(l=>`<a class="go" href="${l[1]}">${l[0]} →</a>`).join('');$('panel').style.display='block';}
+[...W.map((w,i)=>[w.n,i]),['Front door',-1]].forEach(([n,i])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);$('nav').appendChild(b);});
+$('x').onclick=()=>show(-1);
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from './OrbitControls.js';
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100),O=new OrbitControls(C,R.domElement);
+O.enableDamping=true;O.enablePan=false;O.minDistance=4;O.maxDistance=36;O.maxPolarAngle=1.45;O.minAzimuthAngle=-.9;O.maxAzimuthAngle=.9;
+S.add(new THREE.HemisphereLight('#ffffff','#f4e3d8',2.7));const sun=new THREE.DirectionalLight('#fff4e0',1.6);sun.position.set(4,8,5);S.add(sun);
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.45,...o});
+const add=(g,m,parent,y=0,x=0,z=0)=>{const e=new THREE.Mesh(g,m);e.position.set(x,y,z);parent.add(e);return e;};
+const brass=M('#c9a24b',{metalness:.7,roughness:.3}),white=M('#fbf8f2'),wood=M('#d8bd94'),olive=M('#7d7a4a'),worlds=[],spin=[],tags=[];
+const box=(g,m,w,h,d,x,y,z)=>add(new THREE.BoxGeometry(w,h,d),m,g,y,x,z);
+box(S,wood,11.4,.2,9,0,-.1,0);box(S,white,11.4,3,.15,0,1.5,-4.5);box(S,white,.15,3,9,-5.7,1.5,0);box(S,white,.15,3,9,5.7,1.5,0);
+for(let x=-5.4;x<5.5;x+=.6)box(S,M('#ece5d8'),.03,3,.03,x,1.5,-4.4);
+for(const x of[-1.1,1.1])box(S,olive,.16,1.9,.16,x,.95,4.4);box(S,olive,2.36,.16,.16,0,1.95,4.4);
+box(S,olive,2,.8,.6,0,.4,2.6);box(S,brass,2.1,.07,.7,0,.83,2.6);
+const led=c=>new THREE.MeshBasicMaterial({color:c});
+box(S,led('#ffd27a'),11.2,.07,.05,0,2.9,-4.39);box(S,led('#ff8fb1'),.05,.07,8.8,-5.6,2.9,0);box(S,led('#ff8fb1'),.05,.07,8.8,5.6,2.9,0);
+for(let x=-4.5;x<5;x+=1.5){add(new THREE.SphereGeometry(.09,16,12),led('#ffedb8'),S,2.55,x,-4.2);}
+W.forEach((w,i)=>{const g=new THREE.Group();g.position.set(...w.p);S.add(g);worlds.push(g);const c=M(w.c);
+ box(g,c,2.4,.04,1.9,0,.02,0);
+ if(w.k==='books')for(let r=0;r<3;r++){box(g,wood,2.2,.08,.5,0,.35+r*.6,-.5);for(let k=0;k<12;k++)box(g,k%3?c:brass,.12,.4,.3,-.95+k*.17,.6+r*.6,-.5);}
+ if(w.k==='screen'){box(g,brass,2.6,1.5,.08,0,1.6,-.85);box(g,c,2.45,1.35,.1,0,1.6,-.84);const t=add(new THREE.ConeGeometry(.22,.35,3),white,g,1.6,0,-.74);t.rotation.z=-Math.PI/2;box(g,M('#7a1f3d'),1.8,.35,.6,0,.2,.4);}
+ if(w.k==='pcs'){box(g,wood,2.3,.1,.7,0,.75,-.3);for(const x of[-.75,0,.75]){box(g,M('#161412'),.6,.4,.05,x,1.15,-.45);box(g,brass,.06,.2,.06,x,.88,-.45);add(new THREE.CylinderGeometry(.2,.2,.45,20),c,g,.23,x,.35);}}
+ if(w.k==='sofa'){box(g,c,1.9,.4,.8,0,.25,0);box(g,c,1.9,.7,.2,0,.6,-.4);for(const x of[-1,1])box(g,c,.2,.6,.8,x,.4,0);add(new THREE.SphereGeometry(.32,20,14),M('#1f4d36'),g,1,1.1,-.6);}
+ if(w.k==='bench'){box(g,white,1.9,.1,1,0,.75,0);for(const x of[-.8,.8])box(g,olive,.1,.75,.8,x,.37,0);spin.push(add(new THREE.TorusKnotGeometry(.2,.06,80,10),brass,g,1.2));}
+ if(w.k==='moon'){add(new THREE.CylinderGeometry(.5,.5,.5,32),c,g,.27);spin.push(add(new THREE.OctahedronGeometry(.25),M('#7a1f3d'),g,.85));add(new THREE.SphereGeometry(.3,32,20),M('#f4e7bd',{emissive:'#8a7740'}),g,1.9,.5,-.5);}
+ if(w.k==='pod'){const glow=new THREE.MeshBasicMaterial({color:'#fff1cf'});for(const x of[-.8,.8]){add(new THREE.TorusGeometry(.36,.06,16,48),glow,g,1.45,x,-.5);box(g,M('#161412'),.05,1.1,.05,x,.55,-.5);}box(g,wood,1.3,.08,.6,0,.7,.1);box(g,olive,.1,.7,.4,0,.35,.1);for(const x of[-.3,.3]){box(g,M('#161412'),.04,.25,.04,x,.86,.1);add(new THREE.CapsuleGeometry(.08,.12,6,16),brass,g,1.07,x,.1);}const l=new THREE.PointLight('#ffd9b0',5,4);l.position.set(0,1.5,.3);g.add(l);}
+ g.traverse(e=>e.userData.i=i);
+ const t=document.createElement('button');t.className='tag';t.textContent=w.n;t.onclick=()=>show(i);document.body.appendChild(t);tags.push(t);});
+let far=12;const home=()=>new THREE.Vector3(0,far*.8,far);
+function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();far=Math.min(26,Math.max(10,9.6/C.aspect));C.position.copy(home());}
+addEventListener('resize',size);size();
+let down;R.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];fly=false;});
+R.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;
+ const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),C);const h=r.intersectObjects(worlds)[0];if(h)show(h.object.userData.i);});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,T=new THREE.Vector3(),look=new THREE.Vector3();
+R.setAnimationLoop(ms=>{const t=still?0:ms/1000;
+ spin.forEach((m,i)=>{m.rotation.y=t*(.25+i*.05);});
+ if(fly){const w=worlds[pick];if(w){look.copy(w.position).y-=.5;T.copy(w.position).add(new THREE.Vector3(0,2,innerWidth<700?10:5.5));}else{look.set(0,0,0);T.copy(home());}C.position.lerp(T,.06);O.target.lerp(look,.06);}
+ O.update();R.render(S,C);const v=new THREE.Vector3();tags.forEach((e,i)=>{v.set(W[i].p[0],i<3?2.6:1.7,W[i].p[2]).project(C);e.style.left=(v.x+1)*innerWidth/2+'px';e.style.top=(1-v.y)*innerHeight/2+'px';e.style.display=v.z<1&&pick<0?'':'none';});});
+</script></body></html>
