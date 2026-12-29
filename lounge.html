@@ -24,6 +24,17 @@ nav a{color:var(--teal);text-decoration:none;font-size:12px;margin-left:14px}
 .fallback{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:#06080c;z-index:9}
 .fallback ul{list-style:none;padding:0;max-width:560px;line-height:1.9}.fallback a{color:var(--teal)}
 @media (max-width:700px){h1{font-size:21px}.hint{display:none}}
+
+#welcome-screen{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:28px 18px;background:radial-gradient(ellipse at 50% 15%,rgba(63,224,197,.13),transparent 48%),radial-gradient(ellipse at 85% 85%,rgba(255,79,163,.12),transparent 42%),#06080c;overflow:auto}
+.welcome-inner{width:min(900px,100%);text-align:center}
+.welcome-kicker{display:inline-block;color:#04110f;background:var(--teal);padding:5px 12px;border-radius:999px;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.welcome-inner h1{font-size:clamp(30px,5vw,54px);font-weight:300;letter-spacing:.03em;margin:16px 0 8px}
+.welcome-copy{color:var(--dim);font-size:14px;line-height:1.6;margin:0 auto 22px;max-width:560px}
+.welcome-video{display:block;width:min(760px,100%);max-height:58vh;margin:0 auto 22px;object-fit:contain;background:#000;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 70px rgba(0,0,0,.5)}
+#welcome-enter{border:0;border-radius:999px;padding:14px 24px;background:var(--teal);color:#04110f;font:600 13px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 0 28px rgba(63,224,197,.18)}
+#welcome-enter:hover{background:#79f0dc;transform:translateY(-1px)}
+.welcome-foot{color:var(--dim);font-size:11px;margin-top:14px}
+@media(max-width:600px){#welcome-screen{padding:22px 14px}.welcome-video{max-height:48vh;border-radius:10px}.welcome-copy{font-size:13px}}
 </style>
 <script>
 window.__lib = {};
@@ -54502,6 +54513,34 @@ export { OrbitControls };
 })();
 </script>
 </head><body>
+<div id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+  <div class="welcome-inner">
+    <span class="welcome-kicker">Spirit in the Machine</span>
+    <h1 id="welcome-title">Welcome to the Signal Lounge</h1>
+    <p class="welcome-copy">A little introduction before you step inside. Watch the welcome video, then enter the room and explore.</p>
+    <video class="welcome-video" id="welcome-video" controls autoplay muted playsinline preload="metadata">
+      <source src="./welcome.mp4.mp4" type="video/mp4">
+      Your browser cannot play this video. You can still enter the lounge below.
+    </video>
+    <button id="welcome-enter" type="button">Enter the Signal Lounge</button>
+    <p class="welcome-foot">Sound is muted on arrival. Use the video controls to turn it on.</p>
+  </div>
+</div>
+<script>
+(function(){
+  const screen=document.getElementById('welcome-screen');
+  const video=document.getElementById('welcome-video');
+  const enter=document.getElementById('welcome-enter');
+  enter.addEventListener('click',function(){
+    screen.remove();
+    video.pause();
+  });
+  video.addEventListener('error',function(){
+    const note=document.querySelector('.welcome-copy');
+    note.textContent='The welcome video could not load. You can still enter the Signal Lounge below.';
+  });
+})();
+</script>
 <canvas id="c" aria-label="Signal Lounge: a 3D lounge with hotspots"></canvas>
 <div class="top"><div><span class="kicker">Spirit in the Machine</span><h1>Shana Campbell</h1><div class="sub">Step into the Signal Lounge. Look around, then tap the laptop, the shelf, the screen, the counter, the wall or the sofa.</div></div><nav><a href="../">classic page</a><a href="https://youtube.com/@serenfund">YouTube</a><a href="https://www.instagram.com/shanascodes">Instagram</a></nav></div>
 <div class="hint">Drag to look around<br>Tap a hotspot</div>
