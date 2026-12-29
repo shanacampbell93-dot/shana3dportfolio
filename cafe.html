@@ -10,10 +10,12 @@ button,.go{border:1px solid #ddd3c8;background:#fff;border-radius:99px;padding:9
 #panel{position:fixed;left:10px;right:10px;bottom:175px;max-width:420px;max-height:48vh;overflow:auto;background:#fffffff2;border-radius:18px;padding:18px;box-shadow:0 14px 40px #0002;display:none}
 #panel h2{font:400 22px Georgia,serif;margin:0 0 6px}#panel a{display:block;margin-top:8px}#x{float:right}
 .tag{position:fixed;transform:translate(-50%,-100%);font-size:11px;padding:5px 9px;white-space:nowrap}
+#enter{position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:3;background:#7a1f3d;color:#fff;font-size:17px;padding:14px 28px;box-shadow:0 8px 30px #7a1f3d66}
 </style></head><body>
 <header><h1>Shana Campbell</h1><p>Welcome in. What are you here for? Tap a station.</p></header>
 <div id="panel"><button id="x" aria-label="Close">✕</button><div id="body"></div></div>
-<nav id="nav"></nav>
+<nav id="nav"></nav><button id="enter">Step inside →</button>
+<video id="vid" src="./welcome.mp4" playsinline preload="metadata" style="display:none"></video>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <script>
 const P='https://shana-portfolio-reqv.vercel.app/';
@@ -53,14 +55,23 @@ for(let x=-4.5;x<5;x+=1.5){add(new THREE.SphereGeometry(.09,16,12),led('#ffedb8'
 W.forEach((w,i)=>{const g=new THREE.Group();g.position.set(...w.p);S.add(g);worlds.push(g);const c=M(w.c);
  box(g,c,2.4,.04,1.9,0,.02,0);
  if(w.k==='books')for(let r=0;r<3;r++){box(g,wood,2.2,.08,.5,0,.35+r*.6,-.5);for(let k=0;k<12;k++)box(g,k%3?c:brass,.12,.4,.3,-.95+k*.17,.6+r*.6,-.5);}
- if(w.k==='screen'){box(g,brass,2.6,1.5,.08,0,1.6,-.85);box(g,c,2.45,1.35,.1,0,1.6,-.84);const t=add(new THREE.ConeGeometry(.22,.35,3),white,g,1.6,0,-.74);t.rotation.z=-Math.PI/2;box(g,M('#7a1f3d'),1.8,.35,.6,0,.2,.4);}
+ if(w.k==='screen'){box(g,brass,2.6,1.5,.08,0,1.6,-.85);box(g,c,2.45,1.35,.1,0,1.6,-.84);box(g,M('#7a1f3d'),1.8,.35,.6,0,.2,.4);}
  if(w.k==='pcs'){box(g,wood,2.3,.1,.7,0,.75,-.3);for(const x of[-.75,0,.75]){box(g,M('#161412'),.6,.4,.05,x,1.15,-.45);box(g,brass,.06,.2,.06,x,.88,-.45);add(new THREE.CylinderGeometry(.2,.2,.45,20),c,g,.23,x,.35);}}
  if(w.k==='sofa'){box(g,c,1.9,.4,.8,0,.25,0);box(g,c,1.9,.7,.2,0,.6,-.4);for(const x of[-1,1])box(g,c,.2,.6,.8,x,.4,0);add(new THREE.SphereGeometry(.32,20,14),M('#1f4d36'),g,1,1.1,-.6);}
  if(w.k==='bench'){box(g,white,1.9,.1,1,0,.75,0);for(const x of[-.8,.8])box(g,olive,.1,.75,.8,x,.37,0);spin.push(add(new THREE.TorusKnotGeometry(.2,.06,80,10),brass,g,1.2));}
  if(w.k==='moon'){add(new THREE.CylinderGeometry(.5,.5,.5,32),c,g,.27);spin.push(add(new THREE.OctahedronGeometry(.25),M('#7a1f3d'),g,.85));add(new THREE.SphereGeometry(.3,32,20),M('#f4e7bd',{emissive:'#8a7740'}),g,1.9,.5,-.5);}
  if(w.k==='pod'){const glow=new THREE.MeshBasicMaterial({color:'#fff1cf'});for(const x of[-.8,.8]){add(new THREE.TorusGeometry(.36,.06,16,48),glow,g,1.45,x,-.5);box(g,M('#161412'),.05,1.1,.05,x,.55,-.5);}box(g,wood,1.3,.08,.6,0,.7,.1);box(g,olive,.1,.7,.4,0,.35,.1);for(const x of[-.3,.3]){box(g,M('#161412'),.04,.25,.04,x,.86,.1);add(new THREE.CapsuleGeometry(.08,.12,6,16),brass,g,1.07,x,.1);}const l=new THREE.PointLight('#ffd9b0',5,4);l.position.set(0,1.5,.3);g.add(l);}
  g.traverse(e=>e.userData.i=i);
- const t=document.createElement('button');t.className='tag';t.textContent=w.n;t.onclick=()=>show(i);document.body.appendChild(t);tags.push(t);});
+ const t=document.createElement('button');t.className='tag';t.textContent=w.n;t.onclick=()=>{enter.remove();i===1?welcome():vid.pause();show(i);};document.body.appendChild(t);tags.push(t);});
+const vid=document.getElementById('vid'),enter=document.getElementById('enter');
+const card=document.createElement('canvas');card.width=980;card.height=540;const k=card.getContext('2d');k.fillStyle='#7a1f3d';k.fillRect(0,0,980,540);k.fillStyle='#fff';k.textAlign='center';k.font='64px Georgia';k.fillText('Welcome, I\u2019m Shana',490,260);k.font='32px system-ui';k.fillText('My welcome video is coming soon',490,340);
+const flat=t=>{t.colorSpace=THREE.SRGBColorSpace;return t;};
+const big=new THREE.Mesh(new THREE.PlaneGeometry(2.45,1.35),new THREE.MeshBasicMaterial({map:flat(new THREE.CanvasTexture(card))}));big.position.set(0,1.6,-4.08);S.add(big);
+const film=flat(new THREE.VideoTexture(vid));
+function welcome(){if(vid.readyState<1)return;big.material.map=film;const a=vid.videoWidth/vid.videoHeight,box=2.45/1.35;big.scale.set(a<box?a/box:1,a>box?box/a:1,1);vid.currentTime=0;vid.play().catch(()=>{});}
+enter.onclick=()=>{enter.remove();welcome();show(1);};
+$('nav').addEventListener('click',e=>{if(enter.isConnected)enter.remove();e.target.textContent==='Screening room'?welcome():vid.pause();});
+$('x').addEventListener('click',()=>vid.pause());
 let far=12;const home=()=>new THREE.Vector3(0,far*.8,far);
 function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();far=Math.min(26,Math.max(10,9.6/C.aspect));C.position.copy(home());}
 addEventListener('resize',size);size();
@@ -70,6 +81,6 @@ R.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-down[0],e.
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches,T=new THREE.Vector3(),look=new THREE.Vector3();
 R.setAnimationLoop(ms=>{const t=still?0:ms/1000;
  spin.forEach((m,i)=>{m.rotation.y=t*(.25+i*.05);});
- if(fly){const w=worlds[pick];if(w){look.copy(w.position).y-=.5;T.copy(w.position).add(new THREE.Vector3(0,2,innerWidth<700?10:5.5));}else{look.set(0,0,0);T.copy(home());}C.position.lerp(T,.06);O.target.lerp(look,.06);}
+ if(fly){const w=worlds[pick];if(w){look.copy(w.position).y-=.5;T.copy(w.position).add(new THREE.Vector3(0,2,innerWidth<700?10:5.5));}else{look.set(0,0,0);T.copy(home());}if(pick===1){look.set(0,1.15,-4.2);T.set(0,2.9,innerWidth<700?2.6:0.4);}C.position.lerp(T,.035);O.target.lerp(look,.035);}
  O.update();R.render(S,C);const v=new THREE.Vector3();tags.forEach((e,i)=>{v.set(W[i].p[0],i<3?2.6:1.7,W[i].p[2]).project(C);e.style.left=(v.x+1)*innerWidth/2+'px';e.style.top=(1-v.y)*innerHeight/2+'px';e.style.display=v.z<1&&pick<0?'':'none';});});
 </script></body></html>
