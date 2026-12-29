@@ -11,11 +11,22 @@ button,.go{border:1px solid #ddd3c8;background:#fff;border-radius:99px;padding:9
 #panel h2{font:400 22px Georgia,serif;margin:0 0 6px}#panel a{display:block;margin-top:8px}#x{float:right}
 .tag{position:fixed;transform:translate(-50%,-100%);font-size:11px;padding:5px 9px;white-space:nowrap}
 #enter{position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:3;background:#7a1f3d;color:#fff;font-size:17px;padding:14px 28px;box-shadow:0 8px 30px #7a1f3d66}
+
+#welcome-screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(ellipse at 50% 15%,rgba(201,162,75,.18),transparent 48%),linear-gradient(#fff,#fbf1ee 55%,#eef3ea);overflow:auto}
+#welcome-screen .welcome-inner{width:min(900px,100%);text-align:center}
+#welcome-screen .welcome-kicker{display:inline-block;background:#7a1f3d;color:#fff;padding:6px 13px;border-radius:99px;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+#welcome-screen h2{font:400 clamp(30px,5vw,48px) Georgia,serif;margin:16px 0 8px;color:#161412}
+#welcome-screen p{color:#514640;font-size:14px;line-height:1.6;margin:0 auto 18px;max-width:560px}
+#welcome-screen video{display:block;width:min(760px,100%);max-height:58vh;margin:0 auto 20px;object-fit:contain;background:#000;border:1px solid #d8c9bb;border-radius:16px;box-shadow:0 18px 55px #0002}
+#welcome-enter{position:static;transform:none;border:0;border-radius:99px;padding:14px 25px;background:#7a1f3d;color:#fff;font:600 14px system-ui;cursor:pointer;box-shadow:0 8px 25px #7a1f3d44}
+#welcome-screen .welcome-foot{font-size:11px;margin-top:12px;color:#71665e}
+@media(max-width:600px){#welcome-screen{padding:18px 12px}#welcome-screen video{max-height:46vh}}
 </style></head><body>
+<div id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title"><div class="welcome-inner"><span class="welcome-kicker">Spirit in the Machine</span><h2 id="welcome-title">Welcome to the Portfolio Café</h2><p>A little introduction before you step inside. Watch the welcome video, then enter the café and explore the stations.</p><video id="intro-video" controls autoplay muted playsinline preload="metadata"><source src="./welcome.mp4.mp4" type="video/mp4">Your browser cannot play this video.</video><button id="welcome-enter" type="button">Enter the Portfolio Café →</button><p class="welcome-foot">Sound starts muted. Use the video controls to turn it on.</p></div></div>
 <header><h1>Shana Campbell</h1><p>Welcome in. What are you here for? Tap a station.</p></header>
 <div id="panel"><button id="x" aria-label="Close">✕</button><div id="body"></div></div>
 <nav id="nav"></nav><button id="enter">Step inside →</button>
-<video id="vid" src="./welcome.mp4" playsinline preload="metadata" style="display:none"></video>
+<video id="vid" src="./welcome.mp4.mp4" playsinline preload="metadata" style="display:none"></video>
 <script type="importmap">{"imports":{"three":"./three.module.js"}}</script>
 <script>
 const P='https://shana-portfolio-reqv.vercel.app/';
@@ -29,6 +40,8 @@ const W=[
 {n:'Moon nook',c:'#3b3156',p:[3.6,0,.6],k:'moon',t:'Faith and reflection. Belief-based, not scientific advice.',l:[['Life Stamp: human design and birth chart',P+'lifestamp'],money]},
 {n:'Podcast studio',c:'#b4486a',p:[-2.85,0,3.3],k:'pod',t:'Where I record. Episodes will play here.',l:[['My YouTube','https://youtube.com/@serenfund']]}];
 const $=id=>document.getElementById(id);let pick=-1,fly=false;
+$('welcome-enter').addEventListener('click',()=>{const intro=$('intro-video');intro.pause();$('welcome-screen').remove();$('enter').remove();});
+$('intro-video').addEventListener('error',()=>{$('welcome-screen').querySelector('p').textContent='The welcome video could not load. You can still enter the café below.';});
 function show(i){pick=i;fly=true;const w=W[i];if(!w){$('panel').style.display='none';return;}
 $('body').innerHTML=`<h2 style="color:${w.c}">${w.n}</h2><div>${w.t}</div>`+w.l.map(l=>`<a class="go" href="${l[1]}">${l[0]} →</a>`).join('');$('panel').style.display='block';}
 [...W.map((w,i)=>[w.n,i]),['Front door',-1]].forEach(([n,i])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);$('nav').appendChild(b);});
